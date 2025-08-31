@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Sleep Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="nosleep.jpg" type="image/jpeg">
+</head>
+<body class="min-h-screen bg-black text-zinc-100 selection:bg-purple-600/40">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-zinc-900/80 bg-black/60 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-purple-500 to-purple-800 shadow-inner shadow-purple-900"></div>
+          <div class="absolute inset-0 rounded-xl ring-1 ring-purple-400/30"></div>
+        </div>
+        <div>
+          <div class="text-sm tracking-widest text-purple-400">NO : SLEEP</div>
+          <div class="-mt-0.5 text-xs text-zinc-500">dashboard</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+  <!-- Bouton pour inviter ton bot -->
+  <a href="https://discord.com/oauth2/authorize?client_id=1406710767260143656&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank">
+    <button class="rounded-xl border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-sm text-zinc-200 hover:bg-zinc-900">
+      Invite Bot
+    </button>
+  </a>
+
+  <!-- Bouton pour ouvrir Discord avec fallback -->
+  <button 
+    onclick="openDiscord()" 
+    class="rounded-xl bg-gradient-to-r from-purple-600 to-purple-800 px-3.5 py-2 text-sm text-white shadow-lg shadow-purple-900/30 hover:from-purple-500 hover:to-purple-700">
+    Open Discord
+  </button>
+
+  <div class="h-8 w-px bg-zinc-800"></div>
+
+  <!-- Profil -->
+  <div class="flex items-center gap-2">
+    <div class="h-7 w-7 rounded-full bg-zinc-800"></div>
+    <span class="text-sm text-zinc-300">@you</span>
+  </div>
+</div>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex gap-6">
+    
+    <!-- Sidebar -->
+    <aside class="hidden lg:block w-64 border-r border-zinc-900/80 bg-black/40">
+      <div class="sticky top-[73px] p-4">
+        <nav class="space-y-1">
+          <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm bg-purple-900/20 text-purple-100 border border-purple-800/40">
+            <span class="text-zinc-400">🏠</span> <span>Welcome</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-zinc-300 hover:bg-zinc-900/60">
+            <span class="text-zinc-400">📜</span> <span>Logs</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-zinc-300 hover:bg-zinc-900/60">
+            <span class="text-zinc-400">⚙️</span> <span>Settings</span>
+          </a>
+        </nav>
+        <div class="mt-6 rounded-xl border border-zinc-900 bg-zinc-950/60 p-4">
+          <div class="text-xs text-zinc-400">Server</div>
+          <div class="mt-1 text-sm text-white">NO : SLEEP — RP</div>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 rounded-full border border-purple-700/40 bg-purple-900/20 px-2.5 py-1 text-purple-200">Public</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-purple-700/40 bg-purple-900/20 px-2.5 py-1 text-purple-200">Anti-Raid</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-purple-700/40 bg-purple-900/20 px-2.5 py-1 text-purple-200">Logging</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 py-6 space-y-6">
+
+      <!-- Welcome Hero -->
+      <section class="relative overflow-hidden rounded-3xl border border-zinc-900/80 bg-gradient-to-b from-zinc-950 via-zinc-950 to-black p-6 md:p-10">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 rounded-full border border-purple-700/40 bg-purple-900/20 px-2.5 py-1 text-xs text-purple-200">Welcome</span>
+              <span class="inline-flex items-center gap-1 rounded-full border border-purple-700/40 bg-purple-900/20 px-2.5 py-1 text-xs text-purple-200">Guild: 1288935646773248071</span>
+            </div>
+            <h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-white">
+              Bienvenue sur votre dashboard 
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-600">NO : SLEEP</span>
+            </h1>
+            <p class="mt-3 text-zinc-400">
+              Configurez votre bot, surveillez les logs et sécurisez votre serveur avec des protections avancées (anti-raid, anti-spam, anti-liens, etc.).
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button class="rounded-xl bg-gradient-to-r from-purple-600 to-purple-800 px-4 py-2 text-sm text-white shadow-lg shadow-purple-900/30 hover:from-purple-500 hover:to-purple-700">Commencer la configuration</button>
+              <button class="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-900">Voir les logs</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-zinc-800 bg-black/40 p-5">
+              <div class="text-zinc-400 text-xs uppercase">Membres</div>
+              <div class="mt-2 text-3xl font-semibold text-white">1 842</div>
+              <div class="mt-2 text-xs text-zinc-500">+37 ce mois-ci</div>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-black/40 p-5">
+              <div class="text-zinc-400 text-xs uppercase">Raid bloqués</div>
+              <div class="mt-2 text-3xl font-semibold text-white">12</div>
+              <div class="mt-2 text-xs text-zinc-500">7 jours</div>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-black/40 p-5">
+              <div class="text-zinc-400 text-xs uppercase">Liens filtrés</div>
+              <div class="mt-2 text-3xl font-semibold text-white">233</div>
+              <div class="mt-2 text-xs text-zinc-500">30 jours</div>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-black/40 p-5">
+              <div class="text-zinc-400 text-xs uppercase">Uptime</div>
+              <div class="mt-2 text-3xl font-semibold text-white">99.98%</div>
+              <div class="mt-2 text-xs text-zinc-500">sur 90 jours</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div class="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 hover:border-purple-800/50">
+          <h3 class="text-base font-medium text-white">Anti-Raid</h3>
+          <p class="mt-1 text-sm text-zinc-400">Activez la détection de raid (création de rôles/salons en masse, bots, etc.).</p>
+          <button class="mt-4 rounded-xl bg-zinc-900 px-3 py-2 text-sm text-purple-200 ring-1 ring-purple-800/40">Configurer</button>
+        </div>
+        <div class="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 hover:border-purple-800/50">
+          <h3 class="text-base font-medium text-white">Logs</h3>
+          <p class="mt-1 text-sm text-zinc-400">Choisissez les salons où envoyer les journaux (modération, joins, liens).</p>
+          <button class="mt-4 rounded-xl bg-zinc-900 px-3 py-2 text-sm text-purple-200 ring-1 ring-purple-800/40">Sélectionner</button>
+        </div>
+        <div class="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 hover:border-purple-800/50">
+          <h3 class="text-base font-medium text-white">Permissions</h3>
+          <p class="mt-1 text-sm text-zinc-400">Définissez qui peut accéder au dashboard et aux commandes sensibles.</p>
+          <button class="mt-4 rounded-xl bg-zinc-900 px-3 py-2 text-sm text-purple-200 ring-1 ring-purple-800/40">Gérer</button>
+        </div>
+      </section>
+
+      <!-- Activity -->
+      <section class="rounded-2xl border border-zinc-900 bg-zinc-950">
+        <div class="border-b border-zinc-900 p-4">
+          <h3 class="text-sm font-medium text-white">Activité récente</h3>
+        </div>
+        <ul class="divide-y divide-zinc-900">
+          <li class="p-4 text-sm text-zinc-300">
+            <div class="text-xs text-zinc-500">Aujourd'hui</div>
+            <div>Anti-lien a supprimé 3 messages avec des URLs suspectes.</div>
+          </li>
+          <li class="p-4 text-sm text-zinc-300">
+            <div class="text-xs text-zinc-500">Hier</div>
+            <div>Rôle "Modérateur" modifié par @admin.</div>
+          </li>
+          <li class="p-4 text-sm text-zinc-300">
+            <div class="text-xs text-zinc-500">Il y a 3 jours</div>
+            <div>Nouveau salon #bienvenue créé.</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Bot Status -->
+      <section class="rounded-2xl border border-zinc-900 bg-gradient-to-br from-purple-950/50 to-black p-5">
+        <h3 class="text-sm font-medium text-white">Statut du bot</h3>
+        <div class="mt-2 flex items-center gap-2 text-sm">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span class="text-zinc-300">En ligne</span>
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-3 text-sm text-zinc-400">
+          <div>Ping</div><div class="text-right text-zinc-200">42 ms</div>
+          <div>Shard</div><div class="text-right text-zinc-200">#3 / 12</div>
+          <div>Version</div><div class="text-right text-zinc-200">v1.4.2</div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="border-t border-zinc-900 pt-6 text-xs text-zinc-500">
+        © <span id="year"></span> NO : SLEEP — Tous droits réservés.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function openDiscord() {
+      // Essaie d'ouvrir l'application Discord
+      window.location.href = "discord://";
+
+      // Si après 1 seconde Discord ne s'est pas ouvert → fallback vers le web
+      setTimeout(() => {
+        window.open("https://discord.com/app", "_blank");
+      }, 1000);
+    }
+
+    async function updateBotStatus() {
+      try {
+        const res = await fetch("http://localhost:3000/status"); // ton API Express
+        const data = await res.json();
+        if (data.online) {
+          document.getElementById("status-indicator").className = "inline-block h-2 w-2 rounded-full bg-emerald-400";
+          document.getElementById("status-text").innerText = "En ligne";
+          document.getElementById("bot-name").innerText = data.username + " (" + data.tag + ")";
+          document.getElementById("bot-servers").innerText = data.servers;
+          document.getElementById("bot-users").innerText = data.users;
+        } else {
+          document.getElementById("status-indicator").className = "inline-block h-2 w-2 rounded-full bg-red-500";
+          document.getElementById("status-text").innerText = "Hors ligne";
+          document.getElementById("bot-name").innerText = "-";
+          document.getElementById("bot-servers").innerText = "-";
+          document.getElementById("bot-users").innerText = "-";
+        }
+      } catch (e) {
+        document.getElementById("status-indicator").className = "inline-block h-2 w-2 rounded-full bg-red-500";
+        document.getElementById("status-text").innerText = "Hors ligne";
+        document.getElementById("bot-name").innerText = "-";
+        document.getElementById("bot-servers").innerText = "-";
+        document.getElementById("bot-users").innerText = "-";
+      }
+    }
+
+    setInterval(updateBotStatus, 3000); // refresh toutes les 3 sec
+    updateBotStatus();
+  </script>
+
+</body>
+</html>
